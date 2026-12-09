@@ -187,7 +187,7 @@ tbody tr:hover td{background:#16191e}
 .col ul{margin:0;padding-left:16px;line-height:1.65;color:#cfd3db}
 .coach{background:#0f1114;border-color:#1d2026;border-radius:12px}
 .hrk div,.dmchip{background:#0f1114;border-color:#1d2026}
-.hrbar{height:40px;border-radius:10px}
+.hrbar{height:26px;border-radius:8px}
 .morebtn{border-radius:12px;background:#121418;border-color:#262a32}
 .foot{text-align:center;color:#5f6672;margin-top:20px}
 .hrk span.up{color:#3fb68b}.hrk span.dn{color:#ef6b6b}
@@ -195,6 +195,8 @@ tbody tr:hover td{background:#16191e}
 .hrc{margin-top:12px;background:#17191e;border:1px solid #2a2d35;border-radius:10px;padding:12px}.hrh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#cfd3db}.hrh b{color:#fff;font-size:15px}.hrg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hrb{background:#0f1114;border:1px solid #1d2026;border-radius:8px;padding:8px 6px;text-align:center}.hrb small{display:block;color:#8b919c;font-size:10.5px}.hrb small i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px}.hrb b{display:block;font-size:18px;color:#e8eaee;margin:2px 0}.hrb.s b{color:#7ee2b8}
 .coach .hrc{display:block;padding:12px}.coach .hrh{display:flex;padding:0}.coach .hrg{display:grid;padding:0}.coach .hrb{display:block;padding:8px 6px}.coach .hrmini{display:flex;padding:0}.coach .hrmini div{display:block;padding:0}
 @media(max-width:700px){.hrg{grid-template-columns:repeat(2,1fr)}}
+.hrd{margin-top:14px;border-top:1px solid #1f2229;padding-top:10px}.hrd summary{cursor:pointer;color:#8b919c;font-size:12.5px;font-weight:600}.hrd summary:hover{color:#e8eaee}
+.hrk div{padding:10px 12px}.hrk b{font-size:24px!important}
 </style></head><body><div class="wrap">
 <div class="tabs" id="tabs"></div>
 <div class="head"><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div>
@@ -203,13 +205,13 @@ tbody tr:hover td{background:#16191e}
 <div class="sum" id="sum"></div>
 <div class="grid">
  <div class="card full kpi"><div class="goals" id="ns"></div></div>
- <div class="card full"><div class="eye">Video quality</div><h2>How often videos break out</h2><div class="tks">Out of every video posted, the share that reached each view level. A video posted on several platforms counts once, with its views added up.</div><div class="hrw" id="hrw"></div><div id="hrx"></div></div>
- <div class="card full"><div class="eye">Action</div><h2>What to do next</h2><div class="three" id="dbn"></div></div>
  <div class="card"><div class="eye">Views</div><h2 id="h_c1">Views per day</h2><div class="tks">This period (solid) vs the one before (dashed)</div><div class="leg" id="leg1"></div><div class="chart" id="c1"></div></div>
  <div class="card"><div class="eye">Targets</div><h2>Are we on track?</h2><div class="tks">Type a goal like 100m, 100k, 20 or 4. Saved on this device.</div><div class="gl" id="gl"></div><div id="tr" hidden></div><div class="steps lad" id="ladder"></div><div id="rule" hidden></div></div>
  <div class="card full"><div class="eye">Team</div><h2>Coaches</h2><div class="tks">Each coach this week: what we paid per 1,000 views, total views, and how their videos landed.</div><div id="coaches"></div></div>
  <div class="card"><div class="eye">Cost</div><h2>Cost per 1,000 views</h2><div id="cpmt"></div></div>
  <div class="card"><div class="eye">Views</div><h2 id="h_wk">Week by week</h2><div class="tks">How views changed vs the week before</div><div id="pnw"></div><div style="height:14px"></div><div id="wk"></div></div>
+ <div class="card full"><div class="eye">Video quality</div><h2>Hit rate</h2><div class="tks">Share of videos that reached each view level.</div><div class="hrw" id="hrw"></div><div id="hrx"></div></div>
+ <div class="card full"><div class="eye">Action</div><h2>What to do next</h2><div class="three" id="dbn"></div></div>
  <div class="card"><div class="eye">Creators</div><h2>Creators with a 10K+ video</h2><div id="bands"></div></div>
  <div class="card"><div class="eye">Health</div><h2>Health check</h2><div id="hl"></div></div>
  <div class="card full"><div class="eye">Content</div><h2 id="h_fmt">Which formats work</h2><div class="tks">Judged on the typical (median) video, so one viral hit can't skew it. Last full week vs the week before.</div><div id="fmt"></div></div>
@@ -326,7 +328,7 @@ function board(){
   return `<div class="gc"><input data-k="${key}:${m}" value="${raw}" placeholder="${low?'e.g. 4':'e.g. 100k'}" aria-label="goal">${line}<div class="mini"><i style="width:${pc2}%;background:${colr}"></i></div></div>`};
  $('gl').innerHTML='<div class="gh"><span></span><span>Weekly goal <em>(last 7 days)</em></span><span>North Star <em>(last 28 days)</em></span></div>'+gm.map(([m,n,w,nn,pace,f,low])=>`<div class="gr"><div class="gn">${n}</div>${cell(m,'w',w,null,f,low)}${cell(m,'n',nn,pace,f,low)}</div>`).join('')+'<div class="note">North Star is 28 days. “At this pace” is the last 7 days × 4.</div>';
  document.querySelectorAll('#gl input[data-k]').forEach(i=>{i.onchange=()=>{store('g:'+cur+':'+i.dataset.k,i.value.trim());board()}});
- {const r=J.W[cur],cv=r.map(cp),lc=cv[5],pc0=cv[4];const ttl=lc===null?'No CPM yet: no views this week':pc0===null?'CPM is $'+lc.toFixed(2)+' this week':'CPM '+(lc<pc0?'fell':'rose')+' to $'+lc.toFixed(2)+' from $'+pc0.toFixed(2);$('cpmt').innerHTML='<div class="tk">'+ttl+'</div><div class="tks">CPM by publish week. Lower is better.</div>'+vbars(r.map((x,i)=>({l:WK[i].replace(' to ','–'),v:cv[i],hi:i===5})),x=>'$'+x.toFixed(2),col)+'<div style="height:14px"></div><div style="font-weight:700;margin-bottom:6px">The numbers</div><table><thead><tr><th>Posts published</th><th>Posts</th><th>Earned pay</th><th>Views (lifetime)</th><th>CPM</th></tr></thead><tbody>'+r.map((x,i)=>`<tr><td>${WK[i]}</td><td>${x[0].toLocaleString()}</td><td>${usd(x[1])}</td><td>${fmt(x[2])}</td><td>${x[2]?'<b>$'+cp(x).toFixed(2)+'</b>':'–'}</td></tr>`).reverse().join('')+'</tbody></table><div class="note">Pay and views are for the same posts. The newest week will rise as its posts gain views. About $1,972 of pay has no publish date and is left out.</div></details>'}
+ {const r=J.W[cur],cv=r.map(cp),lc=cv[5],pc0=cv[4];const ttl=lc===null?'No CPM yet: no views this week':pc0===null?'CPM is $'+lc.toFixed(2)+' this week':'CPM '+(lc<pc0?'fell':'rose')+' to $'+lc.toFixed(2)+' from $'+pc0.toFixed(2);$('cpmt').innerHTML='<div class="tk">'+ttl+'</div><div class="tks">CPM by publish week. Lower is better.</div>'+vbars(r.map((x,i)=>({l:WK[i].replace(' to ','–'),v:cv[i],hi:i===5})),x=>'$'+x.toFixed(2),col)+'<details class="hrd"><summary>See the numbers</summary><table style="margin-top:8px"><thead><tr><th>Posts published</th><th>Posts</th><th>Earned pay</th><th>Views (lifetime)</th><th>CPM</th></tr></thead><tbody>'+r.map((x,i)=>`<tr><td>${WK[i]}</td><td>${x[0].toLocaleString()}</td><td>${usd(x[1])}</td><td>${fmt(x[2])}</td><td>${x[2]?'<b>$'+cp(x).toFixed(2)+'</b>':'–'}</td></tr>`).reverse().join('')+'</tbody></table></details><div class="note">Pay and views are for the same posts. The newest week will rise as its posts gain views. About $1,972 of pay has no publish date and is left out.</div></details>'}
  // trend + status
  $('tr').innerHTML=`<div class="stp"><div><small>Views last 7 days</small><b>${fmt(a)}</b></div><span class="ar">→</span><div><small>Views 14 to 7 days ago</small><b>${fmt(b)}</b></div></div>
  <div class="stp"><div><small>Views are</small><b class="${up?'up':down?'dn':'fl'}">${ch===null?(a>0?'new':'no data'):up?'up '+ch.toFixed(0)+'%':down?'down '+Math.abs(ch).toFixed(0)+'%':'flat '+(ch>0?'+':'')+ch.toFixed(0)+'%'}</b></div><span class="ar">→</span><div><small>CPM is</small><b class="${cb===null?'fl':cb?'up':'dn'}">${cb===null?'n/a':cb?'better':'worse'}</b></div></div>
@@ -440,7 +442,7 @@ function hrRender(){
  const s6=agg(H.ALL,six),avg10=pc(s6[3]+s6[4],s6[0]),avg100=pc(s6[4],s6[0]);
  const prv=sel==='5'?agg(H.ALL,[4]):sel==='4'?agg(H.ALL,[3]):null;
  const vs=(v,p)=>p===null?'':`${v>p?'<span class="up">▲</span>':v<p?'<span class="dn">▼</span>':'='} vs ${pf(p)} the week before`;
- let h=`<div class="tks" style="margin:0 0 6px">${sel==='6w'?'Oct 26 to Dec 6':HRW[+sel]}: <b style="color:#e8eaee">${u.toLocaleString()}</b> unique videos</div>`;
+ let h=`<div class="tks" style="margin:0 0 6px">${sel==='6w'?'Oct 26 to Dec 6':HRW[+sel]} · ${u.toLocaleString()} videos</div>`;
  h+='<div class="hrbar">'+b.map((n,i)=>{const p=pc(n,u);return p>0?`<div style="flex:${p} 1 0;background:${HRC[i]}" title="${HRL[i]}: ${n} videos (${pf(p)})">${p>=6?pf(p):''}</div>`:''}).join('')+'</div>';
  h+='<div class="hrleg">'+b.map((n,i)=>`<span><i style="background:${HRC[i]}"></i>${HRL[i]}: <b style="color:#e8eaee">${pf(pc(n,u))}</b> (${n})</span>`).join('')+'</div>';
  const r10=pc(hit,u),r100=pc(h100,u);
@@ -449,12 +451,14 @@ function hrRender(){
   `<div><span>Hit 100K+ views</span><b>${pf(r100)}</b><small>${prv?vs(r100,pc(prv[4],prv[0]))+'<br>':''}${h100} of ${u} videos · 6-week average ${pf(avg100)}</small></div>`+
   `<div><span>Stuck under 1K</span><b>${pf(pc(b[0],u))}</b><small>${b[0]} of ${u} videos. Lower is better.</small></div></div>`;
  // weekly trend
- h+='<h3 style="font-size:13px;margin:4px 0 6px">Hit rate by week</h3><table><thead><tr><th>Week</th><th>Videos</th><th>Mix</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+
+ h+='<details class="hrd"><summary>By week and by coach</summary>';
+ h+='<h3 style="font-size:13px;margin:12px 0 6px">By week</h3><table><thead><tr><th>Week</th><th>Videos</th><th>Mix</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+
   H.ALL.map((r,i)=>{const [v,x0,x1,x2,x3]=r;if(!v)return '';return `<tr${i===W-1?' style="opacity:.6"':''}><td>${HRW[i]||''}</td><td>${v}</td><td><div class="hrmini">${[x0,x1,x2,x3].map((n,j)=>n?`<div style="flex:${n} 1 0;background:${HRC[j]}"></div>`:'').join('')}</div></td><td>${pf(pc(x0,v))}</td><td>${pf(pc(x1,v))}</td><td><b>${pf(pc(x2+x3,v))}</b></td><td>${pf(pc(x3,v))}</td></tr>`}).join('')+'</tbody></table>';
  // coaches
  const cs=Object.keys(H).filter(k=>k!=='ALL').map(k=>({k,a:agg(H[k],ix)})).filter(o=>o.a[0]>0).sort((x,y)=>(x.k==='no coach')-(y.k==='no coach')||pc(y.a[3]+y.a[4],y.a[0])-pc(x.a[3]+x.a[4],x.a[0]));
  if(cs.length) h+='<h3 style="font-size:13px;margin:16px 0 6px">By coach</h3><table><thead><tr><th>Coach</th><th>Videos</th><th>Mix</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+cs.map(({k,a})=>{const [v,x0,x1,x2,x3]=a;return `<tr><td>${k==='no coach'?'No coach':esc(k)}</td><td>${v}</td><td><div class="hrmini">${[x0,x1,x2,x3].map((n,j)=>n?`<div style="flex:${n} 1 0;background:${HRC[j]}"></div>`:'').join('')}</div></td><td>${pf(pc(x0,v))}</td><td>${pf(pc(x1,v))}</td><td><b>${pf(pc(x2+x3,v))}</b></td><td>${pf(pc(x3,v))}</td></tr>`}).join('')+'</tbody></table>';
  if(H.top&&H.top.length) h+=`<h3 style="font-size:13px;margin:16px 0 6px">100K+ videos (Oct 26 to now)</h3><div class="dmoff">${H.top.map(x=>`<span style="background:#3a2f14;color:#f7d58a">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener" style="color:inherit">`:''}${esc(x[0])} · ${fmt(x[2])}${x[3]?'</a>':''} · ${x[1]==='no coach'?'no coach':esc(x[1].split(' ')[0])}</span>`).join('')}</div>`;
+ h+='</details>';
  el.innerHTML=h;
 }
 function dmRender(){
@@ -542,9 +546,9 @@ $('win').addEventListener('change',e=>{W=+e.target.value;render()});
  cards.forEach((c,i)=>{c.dataset.id='c'+i;c.dataset.full=c.classList.contains('full')?'1':'0';G.appendChild(c);
   const eb=document.createElement('div');eb.className='eb';eb.innerHTML='<span class="hd" draggable="true" title="Drag to move">⠿ Drag</span><button data-a="prev">← Earlier</button><button data-a="next">Later →</button><button data-a="w"></button><button data-a="x">Hide</button>';c.insertBefore(eb,c.firstChild)});
  grids.slice(1).forEach(g=>g.remove());document.querySelectorAll('.sec').forEach(e=>e.remove());
- let LAY={order:[],wide:{},hidden:{}};try{const s=store('lay4');if(s)LAY=Object.assign(LAY,JSON.parse(s))}catch(_){}
+ let LAY={order:[],wide:{},hidden:{}};try{const s=store('lay5');if(s)LAY=Object.assign(LAY,JSON.parse(s))}catch(_){}
  const title=c=>(c.querySelector('h2')||{}).textContent.replace(/\s+/g,' ').trim();
- const save=()=>{LAY.order=[...G.querySelectorAll('.card')].map(c=>c.dataset.id);store('lay4',JSON.stringify(LAY))};
+ const save=()=>{LAY.order=[...G.querySelectorAll('.card')].map(c=>c.dataset.id);store('lay5',JSON.stringify(LAY))};
  const redraw=()=>{clearTimeout(window.__rd);window.__rd=setTimeout(render,60)};
  function apply(){
   (LAY.order||[]).forEach(id=>{const c=G.querySelector('[data-id="'+id+'"]');if(c)G.appendChild(c)});
@@ -554,7 +558,7 @@ $('win').addEventListener('change',e=>{W=+e.target.value;render()});
  }
  apply();
  $('edit').onclick=()=>{const on=document.body.classList.toggle('edit');$('edit').classList.toggle('on',on);$('edit').textContent=on?'Done':'Customize layout'};
- $('reset').onclick=()=>{LAY={order:[],wide:{},hidden:{}};store('lay4',JSON.stringify(LAY));cards.forEach(c=>G.appendChild(c));apply();redraw()};
+ $('reset').onclick=()=>{LAY={order:[],wide:{},hidden:{}};store('lay5',JSON.stringify(LAY));cards.forEach(c=>G.appendChild(c));apply();redraw()};
  G.addEventListener('click',e=>{const b=e.target.closest('.eb button');if(!b)return;const c=b.closest('.card'),id=c.dataset.id,a=b.dataset.a;
   if(a==='w'){LAY.wide[id]=!c.classList.contains('full')}
   else if(a==='x'){LAY.hidden[id]=true}
