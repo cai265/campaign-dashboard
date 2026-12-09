@@ -124,6 +124,7 @@ body.edit .tray{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bo
 
 .sum{font-size:15px;line-height:1.5;color:#cfd3db;background:#17191e;border:1px solid #2a2d35;border-radius:10px;padding:12px 16px;margin:-4px 0 12px}
 .sum b{color:#fff}
+.sum{display:none!important}
 .kpi .goals{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:860px){.kpi .goals{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .kpi .goal{border-right:1px solid #2a2d35;padding-right:14px}.kpi .goal:last-child{border:0}
@@ -152,9 +153,45 @@ body.edit .tray{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bo
 .dmchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.dmchip{background:#1d2027;border:1px solid #2c3039;border-radius:10px;padding:8px 12px;font-size:12px;color:#9aa0ab}.dmchip b{display:block;color:#e8eaee;font-size:15px;margin-top:2px}.dmoff{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dmoff span{background:#3a1b1d;color:#f5b3b3;border-radius:999px;padding:4px 10px;font-size:12px}.dmbar{height:6px;background:#2a2d35;border-radius:3px;overflow:hidden;min-width:80px}.dmbar i{display:block;height:100%;background:#3fb68b;border-radius:3px}
 .hrbar{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 8px}.hrbar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0d0e11;min-width:0;overflow:hidden;white-space:nowrap}
 .hrleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#9aa0ab;margin-bottom:14px}.hrleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.hrk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:4px 0 16px}.hrk div{background:#1d2027;border:1px solid #2c3039;border-radius:12px;padding:12px 14px}.hrk span{color:#9aa0ab;font-size:12px}.hrk b{display:block;font-size:24px;color:#e8eaee;margin:2px 0}.hrk small{color:#9aa0ab;font-size:12px}
+.hrk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}.hrk div{background:#1d2027;border:1px solid #2c3039;border-radius:12px;padding:12px 14px}.hrk span{color:#9aa0ab;font-size:12px}.hrk b{display:block;font-size:30px;letter-spacing:-.02em;color:#e8eaee;margin:2px 0}.hrk small{color:#8b919c;font-size:12px;line-height:1.5}
+@media(max-width:700px){.hrk{grid-template-columns:1fr}}
 .hrmini{display:flex;height:10px;border-radius:3px;overflow:hidden;gap:1px;min-width:140px}.hrmini div{height:100%}
 .hrsel{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.hrsel button{background:#17191e;color:#cfd3db;border:1px solid #3a3e48;border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}.hrsel button.on{background:#e8eaee;color:#0d0e11;border-color:#e8eaee}
+
+/* ---- polish ---- */
+body{background:#0a0b0e;font-size:13.5px;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1}
+.wrap{max-width:1180px;padding:28px 20px 40px}
+.tabs{gap:4px;padding:4px;background:#121418;border:1px solid #1f2229;border-radius:14px;width:fit-content;margin-bottom:18px}
+.tab{border:0;background:none;color:#8b919c;padding:8px 16px;border-radius:10px;font-size:13px}
+.tab.on{background:#f2f3f5;color:#0a0b0e}
+.head{background:none;border:0;padding:4px 2px 0;margin-bottom:14px}
+.head h1{font-size:30px;font-weight:750;letter-spacing:-.025em}
+.head .sub{font-size:13px;color:#7d838e;margin-top:6px}
+.ctl select{border-radius:10px;padding:8px 12px;background:#121418;border-color:#262a32}
+#edit,#reset{border-radius:10px;padding:8px 12px;background:#121418;border-color:#262a32;color:#8b919c;font-size:12.5px}
+.sum{background:linear-gradient(180deg,#14161b,#121418);border:1px solid #1f2229;border-radius:16px;padding:16px 20px;font-size:15.5px;margin:0 0 16px}
+.grid{gap:16px}
+.card{background:#121418;border:1px solid #1f2229;border-radius:16px;padding:22px 24px}
+.card h2{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+.eye{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5f6672;margin:0 0 6px}
+.tks{font-size:12.5px;color:#7d838e;margin-bottom:14px;max-width:760px}
+.kpi{padding:22px 24px}
+.kpi .goal .l{font-size:12px;font-weight:600;color:#8b919c;text-transform:uppercase;letter-spacing:.06em}
+.kpi .goal .v{font-size:34px;letter-spacing:-.03em;margin:6px 0 2px}
+.kpi .goal{border-right-color:#1f2229}
+th{color:#6f7682;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-bottom-color:#1f2229}
+td{border-bottom-color:#191c22;padding:9px 8px}
+tbody tr:hover td{background:#16191e}
+.col{background:#0f1114;border:1px solid #1d2026;border-radius:12px;padding:14px 16px}
+.col h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.col ul{margin:0;padding-left:16px;line-height:1.65;color:#cfd3db}
+.coach{background:#0f1114;border-color:#1d2026;border-radius:12px}
+.hrk div,.dmchip{background:#0f1114;border-color:#1d2026}
+.hrbar{height:40px;border-radius:10px}
+.morebtn{border-radius:12px;background:#121418;border-color:#262a32}
+.foot{text-align:center;color:#5f6672;margin-top:20px}
+.hrk span.up{color:#3fb68b}.hrk span.dn{color:#ef6b6b}
+@media(max-width:860px){.kpi .goal{border-right:0;padding-right:0}.head h1{font-size:26px}.card{padding:18px}}
 </style></head><body><div class="wrap">
 <div class="tabs" id="tabs"></div>
 <div class="head"><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div>
@@ -163,26 +200,26 @@ body.edit .tray{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bo
 <div class="sum" id="sum"></div>
 <div class="grid">
  <div class="card full kpi"><div class="goals" id="ns"></div></div>
- <div class="card full"><h2>Hit rate</h2><div class="tks">Share of unique videos that land in each view band. A video posted to several platforms counts once, with its views combined. Lifetime views so far.</div><div class="hrw" id="hrw"></div><div id="hrx"></div></div>
- <div class="card"><h2 id="h_c1">Views per day</h2><div class="tks">This period vs the one before (dashed)</div><div class="leg" id="leg1"></div><div class="chart" id="c1"></div></div>
- <div class="card"><h2>Goals</h2><div class="tks">Type a goal like 100m, 100k, 20 or 4. Saved on this device.</div><div class="gl" id="gl"></div><div id="tr" hidden></div><div class="steps lad" id="ladder"></div><div id="rule" hidden></div></div>
- <div class="card"><h2>Cost per 1,000 views</h2><div id="cpmt"></div></div>
- <div class="card"><h2 id="h_wk">Week by week</h2><div class="tks">Views change vs the week before</div><div id="pnw"></div><div style="height:14px"></div><div id="wk"></div></div>
- <div class="card"><h2>Creators with a 10K+ view video</h2><div id="bands"></div></div>
- <div class="card"><h2>Signs of a healthy program</h2><div id="hl"></div></div>
- <div class="card full"><h2>Coaches</h2><div id="coaches"></div></div>
- <div class="card full"><h2 id="h_fmt">Formats</h2><div class="tks">Which formats are working. Judged on median views per video (one big hit can't skew it), last full week vs the week before.</div><div id="fmt"></div></div>
- <div class="card full"><h2>Content</h2><div class="tks">Every Instagram video for this campaign. Click a tile to watch full screen and rate it.</div><iframe id="vfeed" title="Content feed" style="display:block;width:100%;height:88vh;border:0;border-radius:10px;background:#000"></iframe></div>
- <div class="card full"><h2>Instagram accounts</h2><div class="tks">Every Instagram post in the last two weeks. Click an account to scroll its videos.</div>
+ <div class="card full"><div class="eye">Video quality</div><h2>How often videos break out</h2><div class="tks">Out of every video posted, the share that reached each view level. A video posted on several platforms counts once, with its views added up.</div><div class="hrw" id="hrw"></div><div id="hrx"></div></div>
+ <div class="card full"><div class="eye">Action</div><h2>What to do next</h2><div class="three" id="dbn"></div></div>
+ <div class="card"><div class="eye">Views</div><h2 id="h_c1">Views per day</h2><div class="tks">This period (solid) vs the one before (dashed)</div><div class="leg" id="leg1"></div><div class="chart" id="c1"></div></div>
+ <div class="card"><div class="eye">Targets</div><h2>Are we on track?</h2><div class="tks">Type a goal like 100m, 100k, 20 or 4. Saved on this device.</div><div class="gl" id="gl"></div><div id="tr" hidden></div><div class="steps lad" id="ladder"></div><div id="rule" hidden></div></div>
+ <div class="card full"><div class="eye">Team</div><h2>Coaches</h2><div class="tks">Each coach this week: what we paid per 1,000 views, total views, and how their videos landed.</div><div id="coaches"></div></div>
+ <div class="card"><div class="eye">Cost</div><h2>Cost per 1,000 views</h2><div id="cpmt"></div></div>
+ <div class="card"><div class="eye">Views</div><h2 id="h_wk">Week by week</h2><div class="tks">How views changed vs the week before</div><div id="pnw"></div><div style="height:14px"></div><div id="wk"></div></div>
+ <div class="card"><div class="eye">Creators</div><h2>Creators with a 10K+ video</h2><div id="bands"></div></div>
+ <div class="card"><div class="eye">Health</div><h2>Health check</h2><div id="hl"></div></div>
+ <div class="card full"><div class="eye">Content</div><h2 id="h_fmt">Which formats work</h2><div class="tks">Judged on the typical (median) video, so one viral hit can't skew it. Last full week vs the week before.</div><div id="fmt"></div></div>
+ <div class="card full"><div class="eye">DMs</div><h2>DM automation and referrals</h2><div class="tks">Who has comment-to-DM switched on, and the bonus creators get for referring other creators.</div><div id="dmx"></div></div>
+ <div class="card full"><div class="eye">Content</div><h2>Watch the videos</h2><div class="tks">Every Instagram video for this campaign. Click a tile to watch full screen and rate it.</div><iframe id="vfeed" title="Content feed" style="display:block;width:100%;height:88vh;border:0;border-radius:10px;background:#000"></iframe></div>
+ <div class="card full" id="igcard"><div class="eye">Content</div><h2>Instagram accounts</h2><div class="tks">Every Instagram post in the last two weeks. Click an account to scroll its videos.</div>
  <div class="igbar"><input id="igq" placeholder="Search handle, name or coach" aria-label="Search accounts"><label>Accounts <select id="igsa"><option value="v">Most views</option><option value="p">Most posts</option><option value="n">A to Z</option></select></label><label>Videos <select id="igsv"><option value="t">Newest</option><option value="v">Most views</option></select></label><span id="igsum" class="vs"></span></div>
  <div class="igw"><div class="iga" id="iga"></div><div class="igv" id="igv"></div></div></div>
- <div class="card full"><h2>What to do next</h2><div class="three" id="dbn"></div></div>
  <div class="card more"><h2 id="h_share"></h2><div class="stack" id="stack"></div><div class="lg2" id="lg"></div></div>
  <div class="card more"><h2>Posting activity</h2><div class="tiles" id="t2"></div><div class="leg" id="leg2" style="margin-top:12px"></div><div class="chart" id="c2"></div><div class="note">Earned pay is post pay by post date, without coach retainers.</div></div>
  <div class="card more"><h2>Biggest days</h2><div id="best"></div></div>
  <div class="card more"><h2>From the Operations Bot</h2><div id="ops"></div></div>
  <div class="card more" hidden><div class="tiles" id="t1"></div></div>
- <div class="card full"><h2>DM automation and referrals</h2><div class="tks">Comment-to-DM setup, who has it switched on, and the creator referral bonus. From Launchpoint via Devin.</div><div id="dmx"></div></div>
 </div>
 <div style="text-align:center;margin:16px 0 4px"><button id="morebtn" class="morebtn">Show more detail</button></div>
 <div class="foot" id="ft"></div>
@@ -272,7 +309,7 @@ function board(){
  const tile=(l,v,sub,dl,col2)=>`<div class="goal"><div class="l">${l}</div><div class="v">${v}</div><div class="vs">${dl}</div><div class="vs sm">${sub}</div></div>`;
  const vcard=tile('Views',fmt(a),'Last 28 days: '+fmt(v28),dpill(a,b)+' vs '+fmt(b)+' the week before')
   +tile('DM opt-ins',hasDM?d7.toLocaleString():'n/a',hasDM?'Last 28 days: '+d28.toLocaleString():'Not tracked for this campaign',hasDM?dpill(d7,dp)+' vs '+dp.toLocaleString():'')
-  +tile('Creators with a 10K+ video',k7===null?'n/a':String(k7),t10?'of '+kposted+' who posted. Last 28 days: '+k28:'',t10?dpill(k7,kp)+' vs '+kp+' the week before':'')
+  +tile('Creators with a 10K+ video',k7===null?'n/a':String(k7),t10?'of '+kposted+' who posted, on videos posted Nov 30–Dec 6. Last 4 weeks: '+k28:'',t10?dpill(k7,kp)+' vs '+kp+' the week before':'')
   +tile('CPM',cm?'$'+cm.now.toFixed(2):'n/a',cpm28!==null?'Last 4 weeks: $'+cpm28.toFixed(2):'',cm?(cm.was===null?'':(cb?'<span class="up">▼ better</span>':cm.now>cm.was?'<span class="dn">▲ worse</span>':'<span class="fl">flat</span>')+' vs $'+cm.was.toFixed(2)+' the week before'):'No views this week');
  $('ns').innerHTML=vcard;
  {const vt2=pctTxt(a,b),bits=[];bits.push('Views <b>'+fmt(a)+'</b>'+(vt2?' ('+vt2+')':''));if(cm)bits.push('CPM <b>$'+cm.now.toFixed(2)+'</b>'+(cm.was!==null?' ('+(cb?'better':'worse')+' than $'+cm.was.toFixed(2)+')':''));if(k7!==null)bits.push('<b>'+k7+'</b> creators hit a 10K+ video');if(hasDM)bits.push('<b>'+d7.toLocaleString()+'</b> DM opt-ins');
@@ -307,7 +344,7 @@ function board(){
  $('hl').innerHTML=items.map(i=>`<div class="chk"><span class="m ${i[0]}">${i[0]==='y'?'✓':i[0]==='n'?'✕':'–'}</span><div><b>${i[1]}</b><small>${i[2]}</small></div></div>`).join('');
  // bands
  const pc=sum(c.posts,s7,iL),pp=sum(c.posts,p7,s7-1);
- $('bands').innerHTML=t10?`<div class="tk">${k7} of ${kposted} creators who posted hit a 10K+ video this week</div><div class="tks">${kp===null?'':'Week before: '+kp+' of '+t10.w[4][0]+'.'} Each square is one creator who posted.</div>${waffle(k7,kposted,col)}<div class="kv" style="grid-template-columns:repeat(3,1fr)"><div><small>Last 7 days</small><b>${k7} of ${kposted}</b></div><div><small>Last 28 days</small><b>${k28} of ${t10.m[0]}</b></div><div><small>Week before</small><b>${kp} of ${t10.w[4][0]}</b></div></div><div style="font-size:12.5px;line-height:1.55;color:#cfd3db"><b>This week:</b> ${t10.wn.length?t10.wn.join(', '):'nobody yet'}.<br><b>Last 28 days:</b> ${t10.mn.length?t10.mn.join(', '):'nobody yet'}.</div><div class="note">A creator counts when one post they published has 10,000+ lifetime views on its own. Numbers are creators who hit it out of creators who posted. Post counts by size band (0 to 1K, 1K to 10K) are not available yet.</div>`:'<div class="empty">No data.</div>';
+ $('bands').innerHTML=t10?`<div class="tk">${k7} of ${kposted} creators who posted hit a 10K+ video</div><div class="tks">${kp===null?'':'Videos posted Nov 30–Dec 6. Week before: '+kp+' of '+t10.w[4][0]+'.'} Each square is one creator who posted.</div>${waffle(k7,kposted,col)}<div class="kv" style="grid-template-columns:repeat(3,1fr)"><div><small>Last 7 days</small><b>${k7} of ${kposted}</b></div><div><small>Last 28 days</small><b>${k28} of ${t10.m[0]}</b></div><div><small>Week before</small><b>${kp} of ${t10.w[4][0]}</b></div></div><div style="font-size:12.5px;line-height:1.55;color:#cfd3db"><b>This week:</b> ${t10.wn.length?t10.wn.join(', '):'nobody yet'}.<br><b>Last 28 days:</b> ${t10.mn.length?t10.mn.join(', '):'nobody yet'}.</div><div class="note">A creator counts when one post they published has 10,000+ lifetime views on its own. Numbers are creators who hit it out of creators who posted. See "How often videos break out" for the share of videos at each view level.</div>`:'<div class="empty">No data.</div>';
  // coaches
  const o=OPS[cur],dot=k=>`<span class="dot" style="background:${k==='u'?'#6b7280':k==='r'?'#ef6b6b':k==='y'?'#f7b538':'#3fb68b'}"></span>`;
  const oi7=c.oi[iL]===null?null:sum(c.oi,s7,iL),oip=c.oi[iL]===null?null:sum(c.oi,p7,s7-1);
@@ -319,7 +356,7 @@ function board(){
  const coachCard=(n,row,title)=>{const cu=row?row.w[1]:null,pv=row?row.w[0]:null;
   const cp=x=>x&&x.v?x.e/x.v*1000:null,c1=cp(cu),c0=cp(pv);
   return `<div class="coach"><h3>${title||dotOf(n)+n}</h3>
-  <div class="flow">${fc('Coach CPM',c1!==null?'$'+c1.toFixed(2):cu?'–':wt,c1!==null&&c0!==null?(c1<c0?'<span class="up">▼ '+Math.abs((c1-c0)/c0*100).toFixed(1)+'% lower</span>':'<span class="dn">▲ '+((c1-c0)/c0*100).toFixed(1)+'% higher</span>'):'')}${ar}${fc('Views',cu?fmt(cu.v):wt,cu&&pv?dpill(cu.v,pv.v)+' vs '+fmt(pv.v):'')}${ar}${fc('Conversions',cu?(cu.dm===null?'n/a':cu.dm.toLocaleString()):wt,cu&&cu.dm===null?'not tracked by coach':'')}</div>
+  <div class="flow">${fc('Coach CPM',c1!==null?'$'+c1.toFixed(2):cu?'–':wt,c1!==null&&c0!==null&&c0>0?(c1<c0?'<span class="up">▼ '+Math.abs((c1-c0)/c0*100).toFixed(1)+'% lower</span>':'<span class="dn">▲ '+((c1-c0)/c0*100).toFixed(1)+'% higher</span>'):'')}${ar}${fc('Views',cu?fmt(cu.v):wt,cu&&pv?dpill(cu.v,pv.v)+' vs '+fmt(pv.v):'')}${ar}${fc('Conversions',cu?(cu.dm===null?'n/a':cu.dm.toLocaleString()):wt,cu&&cu.dm===null?'not tracked by coach':'')}</div>
   <div class="flow" style="margin-top:12px">${fc('Unique posts',cu?(cu.u??cu.p).toLocaleString():wt,cu&&pv?dpill(cu.u??cu.p,pv.u??pv.p)+' vs '+(pv.u??pv.p).toLocaleString()+(cu.u!=null?' · '+cu.p.toLocaleString()+' incl. cross-posts':''):'')}</div>
   <div class="flow" style="margin-top:12px">${fc('Unique 0 to 1K views',cu?cu.b0.toLocaleString():wt)}${ar}${fc('Unique 1K to 10K',cu?cu.b1.toLocaleString():wt)}${ar}${fc('Unique 10K+',cu?cu.b2.toLocaleString():wt)}</div>${cu&&pv&&cu.p+pv.p===0?'<div class="vs sm" style="margin-top:10px">No posts from this coach\'s creators in these two weeks.</div>':''}${extra.includes(n)?'<div class="vs sm" style="margin-top:10px">Not on your coach list, but creators posted under them.</div>':''}</div>`};
  const rowOf=n=>CO?CO.find(z=>z.coach===n):null,nc=rowOf('no coach'),extra=CO?CO.filter(z=>z.coach!=='no coach'&&!names.includes(z.coach)&&z.w[0].p+z.w[1].p>0).map(z=>z.coach):[];
@@ -336,7 +373,7 @@ function board(){
  if(acB&&acA<acB*0.9)dynb.push('Fewer active creators: '+acA.toFixed(1)+' a day vs '+acB.toFixed(1)+'.');
  const cmv=cm&&cm.was!==null;if(cmv&&cb)dyn.push('CPM improved: $'+cm.was.toFixed(2)+' to $'+cm.now.toFixed(2)+'.');if(cmv&&!cb&&cm.now>cm.was)dynb.push('CPM worse: $'+cm.was.toFixed(2)+' to $'+cm.now.toFixed(2)+'.');
  const ul=l=>l.length?'<ul class="f">'+l.map(z=>'<li>'+z+'</li>').join('')+'</ul>':'<div class="vs">Nothing flagged.</div>';
- $('dbn').innerHTML=`<div class="col d"><h3>Driving growth</h3>${ul(dyn.concat(x.drive))}</div><div class="col b"><h3>Blocking growth</h3>${ul(dynb.concat(x.block))}</div><div class="col n"><h3>What we do next</h3>${ul(x.next)}</div>`;
+ $('dbn').innerHTML=`<div class="col d"><h3>What's working</h3>${ul(dyn.concat(x.drive))}</div><div class="col b"><h3>What's in the way</h3>${ul(dynb.concat(x.block))}</div><div class="col n"><h3>Next steps</h3>${ul(x.next)}</div>`;
 }
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -392,22 +429,21 @@ function hrRender(){
  const hit=b[2]+b[3],h100=b[3];
  const s6=agg(H.ALL,six),avg10=pc(s6[3]+s6[4],s6[0]),avg100=pc(s6[4],s6[0]);
  const prv=sel==='5'?agg(H.ALL,[4]):sel==='4'?agg(H.ALL,[3]):null;
- const vs=(v,p)=>p===null?'':`<small>${v>p?'▲':v<p?'▼':'='} vs ${pf(p)} the week before</small>`;
+ const vs=(v,p)=>p===null?'':`${v>p?'<span class="up">▲</span>':v<p?'<span class="dn">▼</span>':'='} vs ${pf(p)} the week before`;
  let h=`<div class="tks" style="margin:0 0 6px">${sel==='6w'?'Oct 26 to Dec 6':HRW[+sel]}: <b style="color:#e8eaee">${u.toLocaleString()}</b> unique videos</div>`;
  h+='<div class="hrbar">'+b.map((n,i)=>{const p=pc(n,u);return p>0?`<div style="flex:${p} 1 0;background:${HRC[i]}" title="${HRL[i]}: ${n} videos (${pf(p)})">${p>=6?pf(p):''}</div>`:''}).join('')+'</div>';
  h+='<div class="hrleg">'+b.map((n,i)=>`<span><i style="background:${HRC[i]}"></i>${HRL[i]}: <b style="color:#e8eaee">${pf(pc(n,u))}</b> (${n})</span>`).join('')+'</div>';
+ const r10=pc(hit,u),r100=pc(h100,u);
  h+='<div class="hrk">'+
-  `<div><span>Hit rate (10K+)</span><b>${pf(pc(hit,u))}</b>${prv?vs(pc(hit,u),pc(prv[3]+prv[4],prv[0])):`<small>${hit} of ${u} videos</small>`}</div>`+
-  `<div><span>100K+ rate</span><b>${pf(pc(h100,u))}</b>${prv?vs(pc(h100,u),pc(prv[4],prv[0])):`<small>${h100} of ${u} videos</small>`}</div>`+
-  `<div><span>6-week average, 10K+</span><b>${pf(avg10)}</b><small>${s6[3]+s6[4]} of ${s6[0].toLocaleString()} videos</small></div>`+
-  `<div><span>6-week average, 100K+</span><b>${pf(avg100)}</b><small>${s6[4]} of ${s6[0].toLocaleString()} videos</small></div>`+
-  `<div><span>Videos under 1K</span><b>${pf(pc(b[0],u))}</b><small>${b[0]} videos</small></div></div>`;
+  `<div><span>Hit 10K+ views</span><b>${pf(r10)}</b><small>${prv?vs(r10,pc(prv[3]+prv[4],prv[0]))+'<br>':''}${hit} of ${u} videos · 6-week average ${pf(avg10)}</small></div>`+
+  `<div><span>Hit 100K+ views</span><b>${pf(r100)}</b><small>${prv?vs(r100,pc(prv[4],prv[0]))+'<br>':''}${h100} of ${u} videos · 6-week average ${pf(avg100)}</small></div>`+
+  `<div><span>Stuck under 1K</span><b>${pf(pc(b[0],u))}</b><small>${b[0]} of ${u} videos. Lower is better.</small></div></div>`;
  // weekly trend
- h+='<h3 style="font-size:13px;margin:4px 0 6px">Hit rate by week</h3><table><thead><tr><th>Week</th><th>Videos</th><th>Bands</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+
-  H.ALL.map((r,i)=>{const [v,x0,x1,x2,x3]=r;return `<tr${i===W-1?' style="opacity:.6"':''}><td>${HRW[i]||''}</td><td>${v}</td><td><div class="hrmini">${[x0,x1,x2,x3].map((n,j)=>n?`<div style="flex:${n} 1 0;background:${HRC[j]}"></div>`:'').join('')}</div></td><td>${pf(pc(x0,v))}</td><td>${pf(pc(x1,v))}</td><td><b>${pf(pc(x2+x3,v))}</b></td><td>${pf(pc(x3,v))}</td></tr>`}).join('')+'</tbody></table>';
+ h+='<h3 style="font-size:13px;margin:4px 0 6px">Hit rate by week</h3><table><thead><tr><th>Week</th><th>Videos</th><th>Mix</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+
+  H.ALL.map((r,i)=>{const [v,x0,x1,x2,x3]=r;if(!v)return '';return `<tr${i===W-1?' style="opacity:.6"':''}><td>${HRW[i]||''}</td><td>${v}</td><td><div class="hrmini">${[x0,x1,x2,x3].map((n,j)=>n?`<div style="flex:${n} 1 0;background:${HRC[j]}"></div>`:'').join('')}</div></td><td>${pf(pc(x0,v))}</td><td>${pf(pc(x1,v))}</td><td><b>${pf(pc(x2+x3,v))}</b></td><td>${pf(pc(x3,v))}</td></tr>`}).join('')+'</tbody></table>';
  // coaches
  const cs=Object.keys(H).filter(k=>k!=='ALL').map(k=>({k,a:agg(H[k],ix)})).filter(o=>o.a[0]>0).sort((x,y)=>(x.k==='no coach')-(y.k==='no coach')||pc(y.a[3]+y.a[4],y.a[0])-pc(x.a[3]+x.a[4],x.a[0]));
- if(cs.length) h+='<h3 style="font-size:13px;margin:16px 0 6px">By coach</h3><table><thead><tr><th>Coach</th><th>Videos</th><th>Bands</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+cs.map(({k,a})=>{const [v,x0,x1,x2,x3]=a;return `<tr><td>${k==='no coach'?'No coach':esc(k)}</td><td>${v}</td><td><div class="hrmini">${[x0,x1,x2,x3].map((n,j)=>n?`<div style="flex:${n} 1 0;background:${HRC[j]}"></div>`:'').join('')}</div></td><td>${pf(pc(x0,v))}</td><td>${pf(pc(x1,v))}</td><td><b>${pf(pc(x2+x3,v))}</b></td><td>${pf(pc(x3,v))}</td></tr>`}).join('')+'</tbody></table>';
+ if(cs.length) h+='<h3 style="font-size:13px;margin:16px 0 6px">By coach</h3><table><thead><tr><th>Coach</th><th>Videos</th><th>Mix</th><th>0–1K</th><th>1K–10K</th><th>10K+</th><th>100K+</th></tr></thead><tbody>'+cs.map(({k,a})=>{const [v,x0,x1,x2,x3]=a;return `<tr><td>${k==='no coach'?'No coach':esc(k)}</td><td>${v}</td><td><div class="hrmini">${[x0,x1,x2,x3].map((n,j)=>n?`<div style="flex:${n} 1 0;background:${HRC[j]}"></div>`:'').join('')}</div></td><td>${pf(pc(x0,v))}</td><td>${pf(pc(x1,v))}</td><td><b>${pf(pc(x2+x3,v))}</b></td><td>${pf(pc(x3,v))}</td></tr>`}).join('')+'</tbody></table>';
  if(H.top&&H.top.length) h+=`<h3 style="font-size:13px;margin:16px 0 6px">100K+ videos (Oct 26 to now)</h3><div class="dmoff">${H.top.map(x=>`<span style="background:#3a2f14;color:#f7d58a">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener" style="color:inherit">`:''}${esc(x[0])} · ${fmt(x[2])}${x[3]?'</a>':''} · ${x[1]==='no coach'?'no coach':esc(x[1].split(' ')[0])}</span>`).join('')}</div>`;
  el.innerHTML=h;
 }
@@ -496,9 +532,9 @@ $('win').addEventListener('change',e=>{W=+e.target.value;render()});
  cards.forEach((c,i)=>{c.dataset.id='c'+i;c.dataset.full=c.classList.contains('full')?'1':'0';G.appendChild(c);
   const eb=document.createElement('div');eb.className='eb';eb.innerHTML='<span class="hd" draggable="true" title="Drag to move">⠿ Drag</span><button data-a="prev">← Earlier</button><button data-a="next">Later →</button><button data-a="w"></button><button data-a="x">Hide</button>';c.insertBefore(eb,c.firstChild)});
  grids.slice(1).forEach(g=>g.remove());document.querySelectorAll('.sec').forEach(e=>e.remove());
- let LAY={order:[],wide:{},hidden:{}};try{const s=store('lay3');if(s)LAY=Object.assign(LAY,JSON.parse(s))}catch(_){}
+ let LAY={order:[],wide:{},hidden:{}};try{const s=store('lay4');if(s)LAY=Object.assign(LAY,JSON.parse(s))}catch(_){}
  const title=c=>(c.querySelector('h2')||{}).textContent.replace(/\s+/g,' ').trim();
- const save=()=>{LAY.order=[...G.querySelectorAll('.card')].map(c=>c.dataset.id);store('lay3',JSON.stringify(LAY))};
+ const save=()=>{LAY.order=[...G.querySelectorAll('.card')].map(c=>c.dataset.id);store('lay4',JSON.stringify(LAY))};
  const redraw=()=>{clearTimeout(window.__rd);window.__rd=setTimeout(render,60)};
  function apply(){
   (LAY.order||[]).forEach(id=>{const c=G.querySelector('[data-id="'+id+'"]');if(c)G.appendChild(c)});
@@ -508,7 +544,7 @@ $('win').addEventListener('change',e=>{W=+e.target.value;render()});
  }
  apply();
  $('edit').onclick=()=>{const on=document.body.classList.toggle('edit');$('edit').classList.toggle('on',on);$('edit').textContent=on?'Done':'Customize layout'};
- $('reset').onclick=()=>{LAY={order:[],wide:{},hidden:{}};store('lay3',JSON.stringify(LAY));cards.forEach(c=>G.appendChild(c));apply();redraw()};
+ $('reset').onclick=()=>{LAY={order:[],wide:{},hidden:{}};store('lay4',JSON.stringify(LAY));cards.forEach(c=>G.appendChild(c));apply();redraw()};
  G.addEventListener('click',e=>{const b=e.target.closest('.eb button');if(!b)return;const c=b.closest('.card'),id=c.dataset.id,a=b.dataset.a;
   if(a==='w'){LAY.wide[id]=!c.classList.contains('full')}
   else if(a==='x'){LAY.hidden[id]=true}
