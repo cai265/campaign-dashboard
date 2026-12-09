@@ -356,13 +356,13 @@ function fmtRender(){
  if(!L.length){el.innerHTML='<div class="empty">No format data for this campaign.</div>';$('h_fmt').textContent='Formats';return}
  const rows=L.map(x=>({...x,vd:fmtVerdict(x)}));
  const judged=rows.filter(x=>x.vd[0]!=='tf'),few=rows.filter(x=>x.vd[0]==='tf');
- const ranked=rows.filter(x=>x.w[1].u>=3&&x.w[1].med!=null).sort((a,b)=>b.w[1].med-a.w[1].med);
- $('h_fmt').textContent=ranked.length?'Best format this week: '+ranked[0].f.trim()+' ('+fmt(ranked[0].w[1].med)+' median views per video)':'Formats';
+ const SK=window.FMTSORT||'med';const ranked=rows.filter(x=>x.w[1].u>=3&&x.w[1][SK]!=null).sort((a,b)=>b.w[1][SK]-a.w[1][SK]);
+ $('h_fmt').textContent=ranked.length?'Best format this week: '+ranked[0].f.trim()+' ('+fmt(ranked[0].w[1][SK])+(SK==='med'?' median':' average')+' views per video)':'Formats';
  const order={pm:0,nw:1,sd:2,fo:3,co:4};judged.sort((a,b)=>order[a.vd[0]]-order[b.vd[0]]||(b.w[1].med||0)-(a.w[1].med||0));
  const fm=v=>v==null?'–':fmt(v);
- el.innerHTML=(ranked.length?'<div class="tks">Median views per video, last full week (formats with 3+ videos)</div>'+hbars(ranked.slice(0,8).map(x=>({l:x.f.trim(),v:x.w[1].med})),fmt,COL[cur])+'<div style="height:14px"></div>':'')
- +'<table><thead><tr><th>Format</th><th>Videos (before → now)</th><th>Median views (before → now)</th><th>Avg views now</th><th>10K+ now</th><th>Verdict</th></tr></thead><tbody>'
- +judged.map(x=>{const a=x.w[0],b=x.w[1];return `<tr><td class="w">${esc(x.f.trim())}</td><td>${a.u} → <b>${b.u}</b></td><td>${fm(a.med)} → <b>${fm(b.med)}</b></td><td>${fm(b.avg)}</td><td>${b.k10}</td><td><span class="vp ${x.vd[0]}">${x.vd[1]}</span></td></tr>`}).join('')+'</tbody></table>'
+ el.innerHTML=(ranked.length?'<div class="tks" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Rank by <button class="tab'+(SK==='med'?' on':'')+'" data-fs="med" style="padding:4px 12px">Median</button><button class="tab'+(SK==='avg'?' on':'')+'" data-fs="avg" style="padding:4px 12px">Average</button> · views per video, last full week (formats with 3+ videos)</div>'+hbars(ranked.slice(0,8).map(x=>({l:x.f.trim(),v:x.w[1][SK]})),fmt,COL[cur])+'<div style="height:14px"></div>':'')
+ +'<table><thead><tr><th>Format</th><th>Videos (before → now)</th><th>Median views (before → now)</th><th>Average views (before → now)</th><th>10K+ now</th><th>Verdict</th></tr></thead><tbody>'
+ +judged.map(x=>{const a=x.w[0],b=x.w[1];return `<tr><td class="w">${esc(x.f.trim())}</td><td>${a.u} → <b>${b.u}</b></td><td>${fm(a.med)} → <b>${fm(b.med)}</b></td><td>${fm(a.avg)} → <b>${fm(b.avg)}</b></td><td>${b.k10}</td><td><span class="vp ${x.vd[0]}">${x.vd[1]}</span></td></tr>`}).join('')+'</tbody></table>'
  +(few.length?'<div class="note">Too few videos to judge (under 3 in both weeks): '+few.map(x=>esc(x.f.trim())).join(', ')+'.</div>':'')
  +'<div class="note">Post more: median views per video up over 10%. Falling off: more videos but median down over 10%. Cooling: median down over 10% without more posting. New: under 3 videos the week before. Stopped: under 3 videos last week.</div>';
 }
@@ -416,6 +416,7 @@ function render(){
  igRender();
  {const fr=document.getElementById('vfeed');if(fr){if(!fr.getAttribute('src'))fr.src='feed.html?embed=1&camp='+encodeURIComponent(cur);else try{fr.contentWindow.postMessage({type:'camp',camp:cur},'*')}catch(e){}}}
  fmtRender();
+ if(!window.__fsb){window.__fsb=1;document.getElementById('fmt').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;window.FMTSORT=b.dataset.fs;fmtRender()})}
  $('ft').textContent='Views match the Launchpoint dashboard (views gained by view date; last full day '+md(iL)+'). Earned pay is from Devin, by post date, without coach retainers; \$1,921.82 with no post date is left out.';
 }
 $('tabs').innerHTML=ORDER.map(n=>`<button class="tab" data-k="${n}">${TAB[n]}</button>`).join('');
