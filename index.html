@@ -210,11 +210,11 @@ tbody tr:hover td{background:#16191e}
  <div class="card full"><div class="eye">Team</div><h2>Coaches</h2><div class="tks">Each coach this week: what we paid per 1,000 views, total views, and how their videos landed.</div><div id="coaches"></div></div>
  <div class="card"><div class="eye">Cost</div><h2>Cost per 1,000 views</h2><div id="cpmt"></div></div>
  <div class="card"><div class="eye">Views</div><h2 id="h_wk">Week by week</h2><div class="tks">How views changed vs the week before</div><div id="pnw"></div><div style="height:14px"></div><div id="wk"></div></div>
- <div class="card full"><div class="eye">Video quality</div><h2>Hit rate</h2><div class="tks">Share of videos that reached each view level.</div><div class="hrw" id="hrw"></div><div id="hrx"></div></div>
  <div class="card full"><div class="eye">Action</div><h2>What to do next</h2><div class="three" id="dbn"></div></div>
  <div class="card"><div class="eye">Creators</div><h2>Creators with a 10K+ video</h2><div id="bands"></div></div>
  <div class="card"><div class="eye">Health</div><h2>Health check</h2><div id="hl"></div></div>
  <div class="card full"><div class="eye">Content</div><h2 id="h_fmt">Which formats work</h2><div class="tks">Judged on the typical (median) video, so one viral hit can't skew it. Last full week vs the week before.</div><div id="fmt"></div></div>
+ <div class="card full"><div class="eye">Video quality</div><h2>Hit rate</h2><div class="tks">Share of videos that reached each view level.</div><div class="hrw" id="hrw"></div><div id="hrx"></div></div>
  <div class="card full"><div class="eye">DMs</div><h2>DM automation and referrals</h2><div class="tks">Who has comment-to-DM switched on, and the bonus creators get for referring other creators.</div><div id="dmx"></div></div>
  <div class="card full"><div class="eye">Content</div><h2>Watch the videos</h2><div class="tks">Every Instagram video for this campaign. Click a tile to watch full screen and rate it.</div><iframe id="vfeed" title="Content feed" style="display:block;width:100%;height:88vh;border:0;border-radius:10px;background:#000"></iframe></div>
  <div class="card full" id="igcard"><div class="eye">Content</div><h2>Instagram accounts</h2><div class="tks">Every Instagram post in the last two weeks. Click an account to scroll its videos.</div>
@@ -546,9 +546,9 @@ $('win').addEventListener('change',e=>{W=+e.target.value;render()});
  cards.forEach((c,i)=>{c.dataset.id='c'+i;c.dataset.full=c.classList.contains('full')?'1':'0';G.appendChild(c);
   const eb=document.createElement('div');eb.className='eb';eb.innerHTML='<span class="hd" draggable="true" title="Drag to move">⠿ Drag</span><button data-a="prev">← Earlier</button><button data-a="next">Later →</button><button data-a="w"></button><button data-a="x">Hide</button>';c.insertBefore(eb,c.firstChild)});
  grids.slice(1).forEach(g=>g.remove());document.querySelectorAll('.sec').forEach(e=>e.remove());
- let LAY={order:[],wide:{},hidden:{}};try{const s=store('lay5');if(s)LAY=Object.assign(LAY,JSON.parse(s))}catch(_){}
+ let LAY={order:[],wide:{},hidden:{}};try{const s=store('lay6');if(s)LAY=Object.assign(LAY,JSON.parse(s))}catch(_){}
  const title=c=>(c.querySelector('h2')||{}).textContent.replace(/\s+/g,' ').trim();
- const save=()=>{LAY.order=[...G.querySelectorAll('.card')].map(c=>c.dataset.id);store('lay5',JSON.stringify(LAY))};
+ const save=()=>{LAY.order=[...G.querySelectorAll('.card')].map(c=>c.dataset.id);store('lay6',JSON.stringify(LAY))};
  const redraw=()=>{clearTimeout(window.__rd);window.__rd=setTimeout(render,60)};
  function apply(){
   (LAY.order||[]).forEach(id=>{const c=G.querySelector('[data-id="'+id+'"]');if(c)G.appendChild(c)});
@@ -558,7 +558,7 @@ $('win').addEventListener('change',e=>{W=+e.target.value;render()});
  }
  apply();
  $('edit').onclick=()=>{const on=document.body.classList.toggle('edit');$('edit').classList.toggle('on',on);$('edit').textContent=on?'Done':'Customize layout'};
- $('reset').onclick=()=>{LAY={order:[],wide:{},hidden:{}};store('lay5',JSON.stringify(LAY));cards.forEach(c=>G.appendChild(c));apply();redraw()};
+ $('reset').onclick=()=>{LAY={order:[],wide:{},hidden:{}};store('lay6',JSON.stringify(LAY));cards.forEach(c=>G.appendChild(c));apply();redraw()};
  G.addEventListener('click',e=>{const b=e.target.closest('.eb button');if(!b)return;const c=b.closest('.card'),id=c.dataset.id,a=b.dataset.a;
   if(a==='w'){LAY.wide[id]=!c.classList.contains('full')}
   else if(a==='x'){LAY.hidden[id]=true}
