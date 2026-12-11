@@ -153,16 +153,20 @@ def daily_data(read):
 
 def weekly_data(read):
     cpm = read("true_cpm_by_publish_week")
-    weeks = sorted({(row["week_start_et"], row["week_end_et"]) for row in cpm})
+    import datetime as _dt
+    _span = lambda wk: (_dt.date.fromisoformat(wk[1]) - _dt.date.fromisoformat(wk[0])).days
+    all_weeks = sorted({(row["week_start_et"], row["week_end_et"]) for row in cpm})
+    weeks = [wk for wk in all_weeks if _span(wk) == 6]
+    partial = [wk for wk in all_weeks if _span(wk) != 6]
     if len(weeks) != 6:
         raise ValueError("Expected six full CPM weeks")
     cpm = group_rows(cpm, "campaign", "week_start_et")
     t10 = group_rows(read("creators_10k_by_publish_week"), "campaign", "week_start_et", "week_end_et")
-    rolling = {campaign: (start, end) for campaign, start, end in t10 if (start, end) not in weeks}
+    rolling = {campaign: (start, end) for campaign, start, end in t10 if (start, end) not in weeks and (start, end) not in partial and _span((start, end)) > 7}
     w, creators = {}, {}
     for campaign in CAMPAIGNS:
         w[campaign] = [column_values(cpm[campaign, start], "posts earned_usd lifetime_views")
-                       for start, _ in weeks]
+                       for start, _ in weeks + partial if (campaign, start) in cpm]
         week_rows = [t10[(campaign, *week)] for week in weeks]
         month = t10[(campaign, *rolling[campaign])]
         counts = "creators_posted creators_with_10k_video"
@@ -172,6 +176,7 @@ def weekly_data(read):
             "m": column_values(month, counts),
             "mn": [clean(name) for name in month["creator_names"].split(";") if name.strip()],
         }
+    weekly_data.partial = partial
     return weeks, w, creators
 
 
@@ -296,7 +301,7 @@ def build(directory):
         for campaign in CAMPAIGNS
     }
     return {
-        "dates": days, "camps": camps, "W": w, "WK": [week_range(*week) for week in weeks],
+        "dates": days, "camps": camps, "W": w, "WK": [week_range(*week) for week in weeks] + [week_range(*week) + " so far" for week in getattr(weekly_data, "partial", [])],
         "T10": t10, "CO": co, "IG": ig, "FMT": fmt, "DM": dm, "HR": hr,
         "HRW": [week_range(*week, separator="–") for week in hit_weeks],
         "HRRange": week_range(weeks[0][0], weeks[-1][1]),
